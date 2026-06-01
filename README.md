@@ -49,7 +49,16 @@ Follow these exact steps to run RepoClaw locally with zero conflicts.
 
 ### Prerequisites
 1. **Node.js**: v20 or higher.
-2. **Docker**: Docker Desktop must be running.
+2. **Docker**: the Docker daemon must be running — Docker Desktop on Windows/macOS, **Docker Engine** on Linux.
+
+#### Linux (Ubuntu) notes
+RepoClaw runs on Linux as-is (the build sandbox uses Linux containers regardless of host). Install the Docker Engine and make sure the daemon is reachable:
+```bash
+sudo apt install docker.io
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER   # then log out/in so the group applies
+```
+Docker is mandatory — there is no off-switch; the build runner aborts if `docker info` fails.
 
 ### 1. Warm Up the Sandbox Environment
 To prevent Docker latency during the live demo, pre-pull the sandbox image:
@@ -73,8 +82,10 @@ npm run dev
 ```
 
 ### 4. Run a Demo Scenario
-Navigate to `http://localhost:5173/` and input the local test repository:
-`file:///c:/Users/barat/samsung hackathon/RepoClaw/test-repos/demo-conflict`
+Navigate to `http://localhost:5173/` and input the local test repository as a `file://` URL pointing at the absolute path of one of the `test-repos/` folders, or paste any public GitHub repo URL.
+- **Linux/macOS:** `file:///home/<you>/repoClaw/test-repos/demo-conflict`
+- **Windows:** `file:///C:/Users/<you>/repoClaw/test-repos/demo-conflict`
+
 Click **Analyze** to watch the deterministic recovery pipeline in real-time.
 
 ---
